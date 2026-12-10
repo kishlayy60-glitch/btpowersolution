@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role-based access for boss or worker",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID", "maxLength": 128 },
+        "displayName": { "type": "string", "description": "Worker or Boss full name", "maxLength": 100 },
+        "email": { "type": "string", "description": "User email address", "maxLength": 120 },
+        "role": { "type": "string", "description": "Role: boss or worker", "enum": ["boss", "worker"] },
+        "companyId": { "type": "string", "description": "Organization company ID", "maxLength": 64 },
+        "active": { "type": "boolean", "description": "Whether the account is active" },
+        "phone": { "type": "string", "description": "Optional phone number", "maxLength": 30 },
+        "createdAt": { "type": "string", "description": "ISO timestamp or server timestamp" }
+      },
+      "required": ["uid", "displayName", "email", "role", "companyId", "active"]
+    },
+    "AdminDoc": {
+      "title": "AdminDoc",
+      "description": "Document marking user as authorized system administrator",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Admin UID", "maxLength": 128 },
+        "email": { "type": "string", "description": "Admin email", "maxLength": 120 },
+        "role": { "type": "string", "description": "Admin role", "enum": ["boss"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Solar installation project record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Project identifier", "maxLength": 128 },
+        "companyId": { "type": "string", "description": "Company ID", "maxLength": 64 },
+        "projectName": { "type": "string", "description": "Title of the project", "maxLength": 150 },
+        "clientName": { "type": "string", "description": "Client full name or company", "maxLength": 120 },
+        "clientPhone": { "type": "string", "description": "Client contact phone", "maxLength": 30 },
+        "location": { "type": "string", "description": "Site address or city", "maxLength": 250 },
+        "capacityKw": { "type": "number", "description": "Solar PV system capacity in kW" },
+        "description": { "type": "string", "description": "Project overview and engineering scope", "maxLength": 2000 },
+        "startDate": { "type": "string", "description": "Project scheduled start date", "maxLength": 30 },
+        "deadline": { "type": "string", "description": "Target completion date", "maxLength": 30 },
+        "budget": { "type": "number", "description": "Optional financial budget in USD or local currency" },
+        "priority": { "type": "string", "description": "Project priority", "enum": ["low", "medium", "high", "urgent"] },
+        "status": { "type": "string", "description": "Project execution status", "enum": ["planning", "in_progress", "completed", "on_hold", "archived"] },
+        "weightedProgress": { "type": "number", "description": "Calculated project completion percentage 0-100" },
+        "createdBy": { "type": "string", "description": "UID of the creator", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "description": "Last update timestamp" }
+      },
+      "required": ["companyId", "projectName", "clientName", "location", "capacityKw", "startDate", "deadline", "status", "weightedProgress", "createdBy"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Percentage-based weighted solar installation task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Task identifier", "maxLength": 128 },
+        "companyId": { "type": "string", "description": "Company ID", "maxLength": 64 },
+        "projectId": { "type": "string", "description": "Parent project ID", "maxLength": 128 },
+        "title": { "type": "string", "description": "Task title", "maxLength": 150 },
+        "instructions": { "type": "string", "description": "Detailed installation instructions", "maxLength": 3000 },
+        "assignedWorkerIds": { "type": "array", "description": "List of assigned worker UIDs" },
+        "weight": { "type": "number", "description": "Completion weight percentage (0-100)" },
+        "status": { "type": "string", "description": "Task status", "enum": ["pending", "in_progress", "completed"] },
+        "partialProgress": { "type": "number", "description": "Optional partial completion percentage 0-100" },
+        "startDate": { "type": "string", "description": "Start date", "maxLength": 30 },
+        "dueDate": { "type": "string", "description": "Due deadline date", "maxLength": 30 },
+        "priority": { "type": "string", "description": "Task priority", "enum": ["low", "medium", "high", "urgent"] },
+        "photoRequired": { "type": "boolean", "description": "Whether photo evidence is required for completion" },
+        "checklist": { "type": "array", "description": "Checklist items" },
+        "order": { "type": "number", "description": "Sequence order of task in project" },
+        "createdBy": { "type": "string", "description": "UID of task creator", "maxLength": 128 },
+        "updatedAt": { "type": "string", "description": "Last update timestamp" }
+      },
+      "required": ["companyId", "projectId", "title", "weight", "status", "dueDate", "createdBy"]
+    },
+    "WorkUpdate": {
+      "title": "WorkUpdate",
+      "description": "Worker daily submission and task work report with photo evidence",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Work update identifier", "maxLength": 128 },
+        "companyId": { "type": "string", "description": "Company ID", "maxLength": 64 },
+        "projectId": { "type": "string", "description": "Project ID", "maxLength": 128 },
+        "taskId": { "type": "string", "description": "Task ID", "maxLength": 128 },
+        "workerId": { "type": "string", "description": "UID of submitting worker", "maxLength": 128 },
+        "workerName": { "type": "string", "description": "Name of worker", "maxLength": 100 },
+        "statusReported": { "type": "string", "description": "New reported status", "enum": ["pending", "in_progress", "completed"] },
+        "workDescription": { "type": "string", "description": "Detailed log of work completed", "maxLength": 3000 },
+        "completionPercentage": { "type": "number", "description": "Reported task completion percentage 0-100" },
+        "hoursWorked": { "type": "number", "description": "Hours spent on this shift" },
+        "attachmentUrls": { "type": "array", "description": "Photo and attachment data URLs or storage URLs" },
+        "workDate": { "type": "string", "description": "Date of work performed YYYY-MM-DD", "maxLength": 20 },
+        "createdAt": { "type": "string", "description": "Submission timestamp" }
+      },
+      "required": ["companyId", "projectId", "taskId", "workerId", "statusReported", "workDescription", "workDate"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notifications for task assignments, status changes, and reports",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Notification ID", "maxLength": 128 },
+        "companyId": { "type": "string", "description": "Company ID", "maxLength": 64 },
+        "userId": { "type": "string", "description": "Recipient worker or boss UID", "maxLength": 128 },
+        "title": { "type": "string", "description": "Notification headline", "maxLength": 150 },
+        "message": { "type": "string", "description": "Notification body", "maxLength": 500 },
+        "type": { "type": "string", "description": "Type of event", "enum": ["task_assigned", "status_change", "deadline", "overdue", "update_submitted", "project_change"] },
+        "link": { "type": "string", "description": "Internal app navigation path", "maxLength": 200 },
+        "read": { "type": "boolean", "description": "Read status" },
+        "createdAt": { "type": "string", "description": "Notification created timestamp" }
+      },
+      "required": ["companyId", "userId", "title", "message", "type", "read"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable audit trail of all project and task activities",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Log ID", "maxLength": 128 },
+        "companyId": { "type": "string", "description": "Company ID", "maxLength": 64 },
+        "projectId": { "type": "string", "description": "Associated project ID", "maxLength": 128 },
+        "taskId": { "type": "string", "description": "Associated task ID", "maxLength": 128 },
+        "actorId": { "type": "string", "description": "UID of user performing the action", "maxLength": 128 },
+        "actorName": { "type": "string", "description": "Name of user", "maxLength": 100 },
+        "actorRole": { "type": "string", "description": "Role of user", "enum": ["boss", "worker"] },
+        "action": { "type": "string", "description": "Action performed", "maxLength": 100 },
+        "details": { "type": "string", "description": "Detailed explanation of change", "maxLength": 1000 },
+        "createdAt": { "type": "string", "description": "Server timestamp" }
+      },
+      "required": ["companyId", "actorId", "actorName", "action", "details"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles with role assignment"
+    },
+    "/admins/{userId}": {
+      "schema": "AdminDoc",
+      "description": "Records designating system administrators (bosses)"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Solar installation projects"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Individual installation tasks with completion weights"
+    },
+    "/workUpdates/{updateId}": {
+      "schema": "WorkUpdate",
+      "description": "Daily work update logs submitted by workers"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User-targeted notifications"
+    },
+    "/activityLogs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "Audit activity logs"
+    }
+  }
+}

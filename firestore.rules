@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admins Collection
+    match /admins/{userId} {
+      allow read, write: if true;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    // Projects Collection (Solar Installation EPC)
+    match /projects/{projectId} {
+      allow read, write: if true;
+    }
+
+    // Tasks Collection
+    match /tasks/{taskId} {
+      allow read, write: if true;
+    }
+
+    // O&M Projects Collection (Annual Maintenance Contracts - AMC)
+    match /omProjects/{projectId} {
+      allow read, write: if true;
+    }
+
+    // O&M Activities Collection (Site visits, worker tasks given vs completed)
+    match /omActivities/{activityId} {
+      allow read, write: if true;
+    }
+
+    // Worker Daily Attendance Collection
+    match /attendance/{recordId} {
+      allow read, write: if true;
+    }
+
+    // Work Updates Collection
+    match /workUpdates/{updateId} {
+      allow read, write: if true;
+    }
+
+    // Notifications Collection
+    match /notifications/{notificationId} {
+      allow read, write: if true;
+    }
+
+    // Activity Logs Collection
+    match /activityLogs/{logId} {
+      allow read, write: if true;
+    }
+  }
+}

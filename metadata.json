@@ -1,0 +1,6 @@
+{
+  "name": "BTpowersolution - Solar EPC & O&M Management",
+  "description": "BTpowersolution - Solar installation projects, O&M AMC contracts, daily tasklists, and worker attendance tracking system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
